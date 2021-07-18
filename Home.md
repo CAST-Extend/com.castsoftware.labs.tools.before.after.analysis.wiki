@@ -162,4 +162,4 @@ none
 # Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial version created by Cast UC Community.
+* Initial version created by Cast Labs Community.
