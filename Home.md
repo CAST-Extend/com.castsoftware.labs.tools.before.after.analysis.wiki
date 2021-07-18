@@ -75,7 +75,7 @@ Table columns:
 * after_command_text - Command text to be executed after analysis.
 * after_active_status - Status of the after analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
 
-Sample command text:
+Sample value for command text column:
 
 'cmd /c  ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe''  ''S://AIP_Node_data//Upload//param0def'' ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs'' param0def'
 
@@ -83,6 +83,21 @@ Sample command text:
 Here a tool RenameCompartCLI.exe is executed which accepts the parameters. Please double apostrophe('). This is required to insert a row with text column with single quotes in the postgres table. 
 
 Also, in the folder paths, double forward slashes are mentioned. This is to make to compatible when accessing via python.
+
+Sample insert query:
+INSERT INTO test_preproc_local.app_tools_before_after_analysis(
+     appname, seqno, before_tool_name, before_command_text, before_active_status, after_tool_name, after_command_text, after_active_status)
+     VALUES 
+    (
+'test_preproc',
+        1,
+'tool1',
+'cmd /c  ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe''  ''S://AIP_Node_data//Upload//param0def'' ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs'' param0def',
+'Y',
+'',
+'', 
+'N'
+    );
 
 <a name="operation"></a>
 # Operation instructions
