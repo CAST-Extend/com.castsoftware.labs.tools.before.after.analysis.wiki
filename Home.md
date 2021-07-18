@@ -86,6 +86,9 @@ Here a tool RenameCompartCLI.exe is executed which accepts the parameters. Pleas
 Also, in the folder paths, double forward slashes are mentioned. This is to make to compatible when accessing via python.
 
 Sample insert query:
+
+
+
 INSERT INTO test_preproc_local.app_tools_before_after_analysis(
      appname, seqno, before_tool_name, before_command_text, before_active_status, after_tool_name, after_command_text, after_active_status)
      VALUES 
