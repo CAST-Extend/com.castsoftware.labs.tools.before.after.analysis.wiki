@@ -60,6 +60,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 # Configuration instructions
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
+Extension creates an table app_tools_before_after_analysis  in the local schema which contains pivotal information about the pre/post prrocessor tools to be executed in console.
 
 Update table app_tools_before_after_analysis  in the local schema.
 
