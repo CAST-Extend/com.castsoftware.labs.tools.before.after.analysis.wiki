@@ -60,48 +60,63 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 # Configuration instructions
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
-Extension creates an table app_tools_before_after_analysis  in the local schema which contains pivotal information about the pre/post prrocessor tools to be executed in console.
 
-Update table app_tools_before_after_analysis  in the local schema.
+Update appconfig.xml in the extension folder.
 
-This table contains the details of the tools to be executed.
+This xml filecontains the details of the tools to be executed.
 
-Table columns:
-* appname - corresponds to application name defined in console/CMS
-* seqno - serial/order number in which tool has to be executed
-* before_tool_name - Tool name which has to be executed before analysis
-* before_command_text - Command text to be executed before analysis.
-* before_active_status - Status of the before analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
-* after_tool_name - Tool name which has to be executed after analysis
-* after_command_text - Command text to be executed after analysis.
-* after_active_status - Status of the after analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
+XML tags
+* toolsbeforeanalysis - root for defining all the tools to be executed BEFORE analysis
+     * app- root corresponds to application specific tools
+        * appname - application name for which tool to be execute
+        * before_command_text - Command text to be executed before analysis.
+        * before_active_status - Status of the before analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
+     * all- root corresponds to tools to be executed for all the applications on which extension is installed.
+        * before_command_text - Command text to be executed before analysis.
+        * before_active_status - Status of the before analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
+* toolsafteranalysis- root for defining all the tools to be executed AFTER analysis
+     * app- root corresponds to application specific tools
+        * appname - application name for which tool to be execute
+        * after_command_text- Command text to be executed after analysis.
+        * after_active_status- Status of the after analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
+     * all- root corresponds to tools to be executed for all the applications on which extension is installed.
+        * after_command_text - Command text to be executed after analysis.
+        * after_active_status- Status of the after analysis tool - possible values 'Y' - Active and 'N' - Inactive/deprecated
 
-Sample value for command text column:
+SAMPLE 1:
 
-'cmd /c  ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe''  ''S://AIP_Node_data//Upload//param0def'' ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs'' param0def'
+<app>
+ <appname>test</appname>
+  <before_command_text>cmd /c  'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe'  'S://AIP_Node_data//Upload//param0def' 'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs' param0def</before_command_text> 
+  <before_active_status>Y</before_active_status>
+</app>
+
+Here a tool RenameCompartCLI.exe is executed for the application test which accepts the parameters. 
+
+SAMPLE 2:
+
+<all>
+  <before_command_text>cmd /c dir</before_command_text>
+   <before_active_status>Y</before_active_status>
+</all>
+
+Here tool is executed for ALL the applications on which extension is installed.
+
+SAMPLE 3:
+
+		<all>
+			<before_command_text>cmd /c  'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe'  'S://AIP_Node_data//Upload//param0def' 'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs' param0def</before_command_text>
+			<before_active_status>Y</before_active_status>
+		</all>
+		<all>
+			<before_command_text>cmd /c dir</before_command_text>
+			<before_active_status>Y</before_active_status>
+		</all>
+
+Here 1st command and 2nd command is executed for ALL the applications on which extension is installed. Order of tool execution is defined by the order in which tags are defined in the appconfig.xml.
 
 
-Here a tool RenameCompartCLI.exe is executed which accepts the parameters. Please double apostrophe('). This is required to insert a row with text column with single quotes in the postgres table. 
-
-Also, in the folder paths, double forward slashes are mentioned. This is to make to compatible when accessing via python.
-
-Sample insert query:
-
-
-
-INSERT INTO test_preproc_local.app_tools_before_after_analysis(
-     appname, seqno, before_tool_name, before_command_text, before_active_status, after_tool_name, after_command_text, after_active_status)
-     VALUES 
-    (
-'test_preproc',
-        1,
-'tool1',
-'cmd /c  ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe''  ''S://AIP_Node_data//Upload//param0def'' ''I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs'' param0def',
-'Y',
-'',
-'', 
-'N'
-    );
+Also, in the folder paths, double forward slashes are mentioned. This is to make to compatible when executing the COMMAND via python.
 
 <a name="operation"></a>
 # Operation instructions
