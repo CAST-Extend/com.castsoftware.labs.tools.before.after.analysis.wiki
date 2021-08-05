@@ -85,20 +85,20 @@ XML tags
 
 SAMPLE 1:
 
-<app>
- <appname>test</appname>
-  <before_command_text>cmd /c  'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe'  'S://AIP_Node_data//Upload//param0def' 'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs' param0def</before_command_text> 
-  <before_active_status>Y</before_active_status>
-</app>
+		<app>
+			<appname>test</appname>
+			<before_command_text>cmd /c  'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe'  'S://AIP_Node_data//Upload//param0def' 'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs' param0def</before_command_text>
+			<before_active_status>Y</before_active_status>
+		</app>
 
 Here a tool RenameCompartCLI.exe is executed for the application test which accepts the parameters. 
 
 SAMPLE 2:
 
-<all>
-  <before_command_text>cmd /c dir</before_command_text>
-   <before_active_status>Y</before_active_status>
-</all>
+		<all>
+			<before_command_text>cmd /c  'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//RenameCompartCLI//Test//RenameCompartCLI.exe'  'S://AIP_Node_data//Upload//param0def' 'I://IMPLEMENTATION//Customizations//PREPROCESSOR_TOOL//Logs' param0def</before_command_text>
+			<before_active_status>Y</before_active_status>
+		</all>
 
 Here tool is executed for ALL the applications on which extension is installed.
 
