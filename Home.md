@@ -61,7 +61,9 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 Once registered, this extension is integrated to the normal process of CAST analysis.
 
-Update appconfig.xml in the extension folder.
+Update appconfig.xml in the extension folder with the details of the tools to be execute prior or after running the analysis.
+
+Maintain correct tags in the xml file. 
 
 This xml filecontains the details of the tools to be executed.
 
