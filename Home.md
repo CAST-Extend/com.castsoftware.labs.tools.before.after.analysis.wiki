@@ -27,7 +27,8 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This is automated to extension to execute tools before/after analysis in AIP Console. Will be helpfull when an application defined in CMS is migrated to Cconsole.
+This is an extension to execute tools before/after analysis in AIP Console. Will be helpfull when an application defined in CMS is migrated to Console
+and you want to have these tools controlled explicitly through console.
 
 
 <a name="situation"></a>
